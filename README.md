@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ARC Raiders Blueprints Companion
 
-## Getting Started
+A cross-platform web app for tracking ARC Raiders blueprints with your squad. Mimic the in-game grid, track ownership and extras, and trade efficiently.
 
-First, run the development server:
+## Features
+
+- **Blueprint Grid**: 10x8 layout matching the game.
+- **Squad Tracking**: Syncs with Supabase. View friends' collections in real-time.
+- **Trading Intelligence**: "Trade Offers" and "Donation Opportunities" tables show exactly who needs what and who has extras.
+- **OCR Import**: Upload screenshots of your in-game grid to auto-magically update your collection using client-side OCR (Tesseract.js).
+- **Mobile Friendly**: Tap to toggle, long-press to set extras.
+
+## Setup
+
+### Prerequisites
+
+1.  **Node.js** 18+
+2.  **Supabase** Project (Free tier works great)
+
+### 1. Environment Variables
+
+Create `.env.local` in the root:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key # Only needed for seeding
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Database Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run the SQL in `db/migrations.sql` in your Supabase SQL Editor.
+This creates the tables (Profiles, Groups, Blueprints, etc.) and sets up Row Level Security (RLS).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Seed Catalog
 
-## Learn More
+Populate the static blueprint catalog:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx tsx db/seed.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Run Locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm install
+npm run dev
+```
 
-## Deploy on Vercel
+Visit `http://localhost:3000`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment (Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1.  Push to GitHub.
+2.  Import project in Vercel.
+3.  Add Environment Variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`).
+4.  Deploy.
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Database**: Supabase (PostgreSQL)
+- **Styling**: Tailwind CSS
+- **State**: TanStack Query
+- **OCR**: Tesseract.js
+- **Fuzzy Matching**: Fuse.js
+
+## Usage Tips
+
+- **Extras**: Long-press a tile (or right-click) to set the number of extra copies you have.
+- **Import**: Use high-contrast screenshots. Ensure names are legible. The OCR runs locally in your browser.
